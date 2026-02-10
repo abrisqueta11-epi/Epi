@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Métrico - Guía Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .paso {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .paso-numero {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .ejemplo {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px dashed #ffd700;
+        }
+        
+        .verso {
+            font-size: 1.3em;
+            color: #333;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .silaba {
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 2px;
+            background: #e3f2fd;
+            border-radius: 5px;
+            border: 2px solid #2196F3;
+            font-weight: bold;
+        }
+        
+        .guion {
+            color: #2196F3;
+            font-weight: bold;
+        }
+        
+        .practica {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .input-verso {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            border: 3px solid #4CAF50;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        
+        .btn {
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        
+        .btn-secondary {
+            background: #667eea;
+        }
+        
+        .btn-secondary:hover {
+            background: #5568d3;
+        }
+        
+        .resultado {
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .tabla-rimas {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .tabla-rimas th,
+        .tabla-rimas td {
+            padding: 12px;
+            border: 2px solid #ddd;
+            text-align: center;
+        }
+        
+        .tabla-rimas th {
+            background: #667eea;
+            color: white;
+        }
+        
+        .tabla-rimas tr:nth-child(even) {
+            background: #f8f9ff;
+        }
+        
+        .tip {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .tip strong {
+            color: #ff6b6b;
+        }
+        
+        .regla {
+            background: #e1f5fe;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 4px solid #03a9f4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Análisis Métrico de Poesía</h1>
+        <p class="subtitle">¡Aprende a contar sílabas y analizar versos paso a paso!</p>
+        
+        <!-- PASO 1: Contar sílabas -->
+        <div class="section">
+            <h2>🔢 Paso 1: Contar las Sílabas</h2>
+            
+            <div class="paso">
+                <span class="paso-numero">1</span>
+                <strong>Separa el verso en sílabas</strong>
+                <p style="margin-top: 10px;">Divide cada palabra en sílabas, como cuando aprendiste a leer.</p>
+            </div>
+            
+            <div class="ejemplo">
+                <p><strong>Ejemplo:</strong></p>
+                <div class="verso">
+                    "En un lugar de La Mancha"
+                </div>
+                <div class="verso">
+                    <span class="silaba">En</span>
+                    <span class="silaba">un</span>
+                    <span class="silaba">lu</span><span class="silaba">gar</span>
+                    <span class="silaba">de</span>
+                    <span class="silaba">La</span>
+                    <span class="silaba">Man</span><span class="silaba">cha</span>
+                </div>
+                <p style="margin-top: 10px; font-size: 1.2em;"><strong>Total: 8 sílabas</strong></p>
+            </div>
+            
+            <div class="tip">
+                <strong>💡 Recuerda:</strong> A veces dos vocales juntas se cuentan como UNA sílaba (diptongo).
+                <br>Ejemplo: <strong>mie</strong>-do (2 sílabas), no "mi-e-do"
+            </div>
+        </div>
+        
+        <!-- PASO 2: Reglas especiales -->
+        <div class="section">
+            <h2>⭐ Paso 2: Aplica las 3 Reglas Mágicas</h2>
+            
+            <div class="regla">
+                <strong>Regla 1: SINALEFA</strong>
+                <p>Cuando una palabra termina en vocal y la siguiente empieza en vocal, ¡se unen!</p>
+                <div class="ejemplo" style="margin-top: 10px;">
+                    "de amor" → se cuenta como: <span class="silaba">dea-mor</span> (se unen en 1 sílaba)<br>
+                    "tu estrella" → <span class="silaba">tues-tre-lla</span><br>
+                    "mi amigo" → <span class="silaba">mia-mi-go</span>
+                </div>
+            </div>
+            
+            <div class="regla">
+                <strong>Regla 2: Palabra AGUDA (termina con acento)</strong>
+                <p>Si el verso termina en palabra aguda, ¡SUMA 1 sílaba!</p>
+                <div class="ejemplo" style="margin-top: 10px;">
+                    "vivir sin amor" → 5 sílabas + 1 = <strong>6 sílabas</strong>
+                </div>
+            </div>
+            
+            <div class="regla">
+                <strong>Regla 3: Palabra ESDRÚJULA (acento antes de la última)</strong>
+                <p>Si el verso termina en palabra esdrújula, ¡RESTA 1 sílaba!</p>
+                <div class="ejemplo" style="margin-top: 10px;">
+                    "en el árbol mágico" → 7 sílabas - 1 = <strong>6 sílabas</strong>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PASO 3: Tipos de versos -->
+        <div class="section">
+            <h2>📏 Paso 3: Identifica el Tipo de Verso</h2>
+            
+            <table class="tabla-rimas">
+                <thead>
+                    <tr>
+                        <th>Número de Sílabas</th>
+                        <th>Nombre del Verso</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>8</td>
+                        <td><strong>Octosílabo</strong></td>
+                        <td>"En un lugar de La Mancha"</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td><strong>Endecasílabo</strong></td>
+                        <td>"En tanto que de rosa y de azucena"</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td><strong>Heptasílabo</strong></td>
+                        <td>"Por el monte oscuro"</td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td><strong>Alejandrino</strong></td>
+                        <td>"La princesa está triste, ¿qué tendrá la princesa?"</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- PASO 4: Rima -->
+        <div class="section">
+            <h2>🎵 Paso 4: Encuentra la Rima</h2>
+            
+            <div class="paso">
+                <span class="paso-numero">1</span>
+                <strong>Rima CONSONANTE</strong>
+                <p style="margin-top: 10px;">Todas las letras desde la última vocal acentuada son iguales.</p>
+                <div class="ejemplo" style="margin-top: 10px;">
+                    "am<strong>or</strong>" rima con "cal<strong>or</strong>" → o-r = o-r ✓
+                </div>
+            </div>
+            
+            <div class="paso">
+                <span class="paso-numero">2</span>
+                <strong>Rima ASONANTE</strong>
+                <p style="margin-top: 10px;">Solo las vocales desde la última acentuada son iguales.</p>
+                <div class="ejemplo" style="margin-top: 10px;">
+                    "cas<strong>a</strong>" rima con "cans<strong>a</strong>" → a = a ✓<br>
+                    "am<strong>or</strong>" rima con "tembl<strong>or</strong>" → o = o ✓
+                </div>
+            </div>
+        </div>
+        
+        <!-- Práctica interactiva -->
+        <div class="practica">
+            <h2 style="color: #2e7d32; margin-bottom: 15px;">✏️ ¡Ahora tú! Practica aquí:</h2>
+            <p>Escribe un verso y te ayudaré a analizarlo:</p>
+            <input type="text" class="input-verso" id="versoInput" placeholder="Escribe aquí tu verso...">
+            <button class="btn" onclick="analizarVerso()">Analizar Verso</button>
+            <button class="btn btn-secondary" onclick="limpiar()">Limpiar</button>
+            
+            <div class="resultado" id="resultado"></div>
+        </div>
+        
+        <div class="tip" style="margin-top: 20px;">
+            <strong>🎯 Resumen rápido:</strong>
+            <ol style="margin-left: 20px; margin-top: 10px;">
+                <li>Cuenta las sílabas del verso</li>
+                <li>Aplica las reglas (sinalefa, aguda, esdrújula)</li>
+                <li>Identifica el tipo de verso</li>
+                <li>Busca la rima con otros versos</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        function contarSilabas(palabra) {
+            palabra = palabra.toLowerCase();
+            let silabas = 0;
+            let vocales = 'aeiouáéíóúü';
+            let enSilaba = false;
+            
+            for (let i = 0; i < palabra.length; i++) {
+                if (vocales.includes(palabra[i])) {
+                    if (!enSilaba) {
+                        silabas++;
+                        enSilaba = true;
+                    }
+                } else {
+                    enSilaba = false;
+                }
+            }
+            
+            return silabas || 1;
+        }
+        
+        function esAguda(palabra) {
+            const acentuadas = 'áéíóú';
+            const ultimaLetra = palabra[palabra.length - 1].toLowerCase();
+            
+            // Tiene acento escrito en última sílaba
+            if (acentuadas.includes(palabra[palabra.length - 1]) || 
+                acentuadas.includes(palabra[palabra.length - 2])) {
+                return true;
+            }
+            
+            // Termina en n, s o vocal sin acento (probablemente llana)
+            if ('nsaeiou'.includes(ultimaLetra)) {
+                return false;
+            }
+            
+            return true; // Termina en consonante (excepto n, s)
+        }
+        
+        function esEsdrujula(palabra) {
+            const acentuadas = 'áéíóú';
+            let posicionAcento = -1;
+            
+            for (let i = palabra.length - 1; i >= 0; i--) {
+                if (acentuadas.includes(palabra[i])) {
+                    posicionAcento = i;
+                    break;
+                }
+            }
+            
+            if (posicionAcento === -1) return false;
+            
+            // Contar vocales después del acento
+            let vocalesDespues = 0;
+            const vocales = 'aeiouáéíóúü';
+            for (let i = posicionAcento + 1; i < palabra.length; i++) {
+                if (vocales.includes(palabra[i])) {
+                    vocalesDespues++;
+                }
+            }
+            
+            return vocalesDespues >= 2;
+        }
+        
+        function analizarVerso() {
+            const verso = document.getElementById('versoInput').value.trim();
+            if (!verso) {
+                alert('Por favor, escribe un verso primero.');
+                return;
+            }
+            
+            const palabras = verso.split(' ');
+            let totalSilabas = 0;
+            let analisisPalabras = [];
+            
+            // Contar sílabas de cada palabra
+            palabras.forEach(palabra => {
+                const silabas = contarSilabas(palabra);
+                totalSilabas += silabas;
+                analisisPalabras.push({
+                    palabra: palabra,
+                    silabas: silabas
+                });
+            });
+            
+            // Aplicar reglas
+            const ultimaPalabra = palabras[palabras.length - 1];
+            let ajuste = 0;
+            let reglasAplicadas = [];
+            
+            if (esAguda(ultimaPalabra)) {
+                ajuste = 1;
+                reglasAplicadas.push('Palabra aguda al final: +1 sílaba');
+            } else if (esEsdrujula(ultimaPalabra)) {
+                ajuste = -1;
+                reglasAplicadas.push('Palabra esdrújula al final: -1 sílaba');
+            }
+            
+            const silabasFinales = totalSilabas + ajuste;
+            
+            // Determinar tipo de verso
+            let tipoVerso = silabasFinales + ' sílabas';
+            if (silabasFinales === 8) tipoVerso = 'Octosílabo (8 sílabas)';
+            else if (silabasFinales === 11) tipoVerso = 'Endecasílabo (11 sílabas)';
+            else if (silabasFinales === 7) tipoVerso = 'Heptasílabo (7 sílabas)';
+            else if (silabasFinales === 14) tipoVerso = 'Alejandrino (14 sílabas)';
+            
+            // Mostrar resultado
+            let html = `
+                <h3 style="color: #2e7d32;">✅ Análisis completado:</h3>
+                <div style="background: #f0f0f0; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                    <p style="font-size: 1.3em;"><strong>"${verso}"</strong></p>
+                </div>
+                
+                <div style="margin: 15px 0;">
+                    <strong>📊 Desglose por palabras:</strong><br>
+                    ${analisisPalabras.map(p => `<span class="silaba">${p.palabra} (${p.silabas})</span>`).join(' ')}
+                </div>
+                
+                <p style="font-size: 1.2em; margin: 10px 0;">
+                    <strong>Total inicial:</strong> ${totalSilabas} sílabas
+                </p>
+                
+                ${reglasAplicadas.length > 0 ? `
+                    <div style="background: #fff9e6; padding: 10px; border-radius: 8px; margin: 10px 0;">
+                        <strong>⭐ Reglas aplicadas:</strong><br>
+                        ${reglasAplicadas.join('<br>')}
+                    </div>
+                ` : ''}
+                
+                <div style="background: #4CAF50; color: white; padding: 15px; border-radius: 10px; margin: 15px 0; text-align: center;">
+                    <p style="font-size: 1.5em; margin: 0;"><strong>Resultado final: ${silabasFinales} sílabas métricas</strong></p>
+                    <p style="font-size: 1.2em; margin-top: 5px;"><strong>${tipoVerso}</strong></p>
+                </div>
+            `;
+            
+            const resultado = document.getElementById('resultado');
+            resultado.innerHTML = html;
+            resultado.style.display = 'block';
+        }
+        
+        function limpiar() {
+            document.getElementById('versoInput').value = '';
+            document.getElementById('resultado').style.display = 'none';
+        }
+        
+        // Permitir análisis al presionar Enter
+        document.getElementById('versoInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                analizarVerso();
+            }
+        });
+    </script>
+
+
+</body></html>

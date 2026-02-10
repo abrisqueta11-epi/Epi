@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gramática Fácil - Guía Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #0066cc;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .menu-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+        
+        .menu-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .menu-btn.activo {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .seccion {
+            display: none;
+            animation: aparecer 0.5s;
+        }
+        
+        .seccion.activa {
+            display: block;
+        }
+        
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .concepto {
+            background: #f0f8ff;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border-left: 6px solid #0066cc;
+        }
+        
+        .concepto h2 {
+            color: #0066cc;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .definicion {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 3px solid #ffd700;
+            font-size: 1.2em;
+        }
+        
+        .ejemplo {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+        
+        .ejemplo h3 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+        
+        .palabra {
+            display: inline-block;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .sujeto {
+            background: #ffcccb;
+            border: 3px solid #ff6b6b;
+            color: #cc0000;
+        }
+        
+        .predicado {
+            background: #b3e5fc;
+            border: 3px solid #0288d1;
+            color: #01579b;
+        }
+        
+        .preposicion {
+            background: #c8e6c9;
+            border: 3px solid #66bb6a;
+            color: #2e7d32;
+        }
+        
+        .conjuncion {
+            background: #ffe0b2;
+            border: 3px solid #ffa726;
+            color: #e65100;
+        }
+        
+        .determinante {
+            background: #e1bee7;
+            border: 3px solid #ab47bc;
+            color: #6a1b9a;
+        }
+        
+        .pronombre {
+            background: #fff9c4;
+            border: 3px solid #ffeb3b;
+            color: #f57f17;
+        }
+        
+        .pregunta {
+            background: #e8f5e9;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border: 3px solid #4caf50;
+        }
+        
+        .pregunta h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .opciones {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .opcion {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+        }
+        
+        .opcion:hover {
+            background: #f0f0f0;
+            transform: scale(1.02);
+        }
+        
+        .opcion.correcta {
+            background: #4caf50;
+            color: white;
+            border-color: #2e7d32;
+        }
+        
+        .opcion.incorrecta {
+            background: #f44336;
+            color: white;
+            border-color: #c62828;
+        }
+        
+        .tabla-palabras {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .tabla-palabras th,
+        .tabla-palabras td {
+            padding: 15px;
+            text-align: left;
+            border: 2px solid #ddd;
+            font-size: 1.1em;
+        }
+        
+        .tabla-palabras th {
+            background: #0066cc;
+            color: white;
+        }
+        
+        .tabla-palabras tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .truco {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .truco strong {
+            color: #ff6b6b;
+            font-size: 1.2em;
+        }
+        
+        .btn-volver {
+            background: #6c757d;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        
+        .btn-volver:hover {
+            background: #5a6268;
+            transform: scale(1.05);
+        }
+        
+        .oracion-practica {
+            font-size: 1.5em;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            border: 3px dashed #0066cc;
+        }
+        
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 1.2em;
+            text-align: center;
+            display: none;
+        }
+        
+        .feedback.correcto {
+            background: #4caf50;
+            color: white;
+            display: block;
+        }
+        
+        .feedback.incorrecto {
+            background: #f44336;
+            color: white;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Gramática Fácil</h1>
+        <p class="subtitle">¡Aprende las partes de la oración de forma divertida!</p>
+        
+        <!-- Menú principal -->
+        <div id="menu" class="menu">
+            <button class="menu-btn" onclick="mostrarSeccion('sujeto-predicado')">
+                🎯 Sujeto y Predicado
+            </button>
+            <button class="menu-btn" onclick="mostrarSeccion('preposiciones')">
+                🔗 Preposiciones
+            </button>
+            <button class="menu-btn" onclick="mostrarSeccion('conjunciones')">
+                ➕ Conjunciones
+            </button>
+            <button class="menu-btn" onclick="mostrarSeccion('determinantes')">
+                👉 Determinantes
+            </button>
+            <button class="menu-btn" onclick="mostrarSeccion('pronombres')">
+                💬 Pronombres
+            </button>
+            <button class="menu-btn" onclick="mostrarSeccion('practica')">
+                ✏️ ¡Practicar Todo!
+            </button>
+        </div>
+        
+        <!-- SECCIÓN 1: SUJETO Y PREDICADO -->
+        <div id="sujeto-predicado" class="seccion">
+            <div class="concepto">
+                <h2>🎯 Sujeto y Predicado</h2>
+                
+                <div class="definicion">
+                    <strong>SUJETO:</strong> ¿QUIÉN hace la acción?<br>
+                    <strong>PREDICADO:</strong> ¿QUÉ hace el sujeto?
+                </div>
+                
+                <div class="truco">
+                    <strong>💡 TRUCO:</strong> Para encontrar el SUJETO, pregunta: "¿Quién?" o "¿Quiénes?" + el verbo
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 1:</h3>
+                    <div class="oracion-practica">
+                        <span class="palabra sujeto">Mi hermana</span>
+                        <span class="palabra predicado">juega al fútbol</span>
+                    </div>
+                    <p style="margin-top: 15px; font-size: 1.1em;">
+                        ❓ ¿Quién juega al fútbol? → <strong style="color: #cc0000;">Mi hermana</strong> (SUJETO)<br>
+                        ❓ ¿Qué hace mi hermana? → <strong style="color: #01579b;">Juega al fútbol</strong> (PREDICADO)
+                    </p>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 2:</h3>
+                    <div class="oracion-practica">
+                        <span class="palabra sujeto">El perro</span>
+                        <span class="palabra predicado">corre por el parque</span>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 3:</h3>
+                    <div class="oracion-practica">
+                        <span class="palabra sujeto">Los niños</span>
+                        <span class="palabra predicado">estudian en la biblioteca</span>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 4:</h3>
+                    <div class="oracion-practica">
+                        <span class="palabra sujeto">Mi madre</span>
+                        <span class="palabra predicado">cocina muy bien</span>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 5:</h3>
+                    <div class="oracion-practica">
+                        <span class="palabra sujeto">El profesor</span>
+                        <span class="palabra predicado">explica la lección</span>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 6:</h3>
+                    <div class="oracion-practica">
+                        <span class="palabra sujeto">Mis amigos</span>
+                        <span class="palabra predicado">van al cine</span>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 7:</h3>
+                    <div class="oracion-practica">
+                        <span class="palabra sujeto">La pelota</span>
+                        <span class="palabra predicado">rebota en el suelo</span>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 8:</h3>
+                    <div class="oracion-practica">
+                        <span class="palabra sujeto">Tu hermana</span>
+                        <span class="palabra predicado">canta muy bonito</span>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 9:</h3>
+                    <div class="oracion-practica">
+                        <span class="palabra sujeto">Los pájaros</span>
+                        <span class="palabra predicado">vuelan alto</span>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 10:</h3>
+                    <div class="oracion-practica">
+                        <span class="palabra sujeto">El coche rojo</span>
+                        <span class="palabra predicado">está aparcado</span>
+                    </div>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>✏️ Ahora tú: ¿Cuál es el SUJETO?</h3>
+                    <p style="font-size: 1.3em; margin: 15px 0;">"María lee un libro"</p>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">lee un libro</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">María</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">un libro</div>
+                    </div>
+                    <div class="feedback" id="feedback1"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+        
+        <!-- SECCIÓN 2: PREPOSICIONES -->
+        <div id="preposiciones" class="seccion">
+            <div class="concepto">
+                <h2>🔗 Las Preposiciones</h2>
+                
+                <div class="definicion">
+                    <strong>PREPOSICIÓN:</strong> Palabras pequeñas que CONECTAN unas palabras con otras
+                </div>
+                
+                <div class="truco">
+                    <strong>💡 LISTA COMPLETA:</strong><br>
+                    <div style="margin-top: 10px; font-size: 1.3em; line-height: 1.8;">
+                        <span class="palabra preposicion">a</span>
+                        <span class="palabra preposicion">ante</span>
+                        <span class="palabra preposicion">bajo</span>
+                        <span class="palabra preposicion">con</span>
+                        <span class="palabra preposicion">contra</span>
+                        <span class="palabra preposicion">de</span>
+                        <span class="palabra preposicion">desde</span>
+                        <span class="palabra preposicion">durante</span>
+                        <span class="palabra preposicion">en</span>
+                        <span class="palabra preposicion">entre</span>
+                        <span class="palabra preposicion">hacia</span>
+                        <span class="palabra preposicion">hasta</span>
+                        <span class="palabra preposicion">mediante</span>
+                        <span class="palabra preposicion">para</span>
+                        <span class="palabra preposicion">por</span>
+                        <span class="palabra preposicion">según</span>
+                        <span class="palabra preposicion">sin</span>
+                        <span class="palabra preposicion">sobre</span>
+                        <span class="palabra preposicion">tras</span>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplos de uso:</h3>
+                    <p style="font-size: 1.2em; line-height: 2;">
+                        1. Voy <span class="palabra preposicion">a</span> casa<br>
+                        2. El gato está <span class="palabra preposicion">bajo</span> la mesa<br>
+                        3. Salgo <span class="palabra preposicion">con</span> mis amigos<br>
+                        4. El libro está <span class="palabra preposicion">sobre</span> la silla<br>
+                        5. Vengo <span class="palabra preposicion">desde</span> Madrid<br>
+                        6. Es un regalo <span class="palabra preposicion">para</span> ti<br>
+                        7. Estudio <span class="palabra preposicion">durante</span> la tarde<br>
+                        8. Camino <span class="palabra preposicion">hacia</span> la escuela<br>
+                        9. Vivo <span class="palabra preposicion">en</span> Barcelona<br>
+                        10. Trabajo <span class="palabra preposicion">sin</span> descanso
+                    </p>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>✏️ Encuentra la preposición:</h3>
+                    <p style="font-size: 1.3em; margin: 15px 0;">"Voy al cine con mi familia"</p>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Voy</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">con</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">familia</div>
+                    </div>
+                    <div class="feedback" id="feedback2"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+        
+        <!-- SECCIÓN 3: CONJUNCIONES -->
+        <div id="conjunciones" class="seccion">
+            <div class="concepto">
+                <h2>➕ Las Conjunciones</h2>
+                
+                <div class="definicion">
+                    <strong>CONJUNCIÓN:</strong> Palabras que UNEN frases o palabras
+                </div>
+                
+                <div class="truco">
+                    <strong>💡 LAS MÁS COMUNES:</strong><br>
+                    <div style="margin-top: 10px; font-size: 1.3em; line-height: 1.8;">
+                        <span class="palabra conjuncion">y</span>
+                        <span class="palabra conjuncion">e</span>
+                        <span class="palabra conjuncion">o</span>
+                        <span class="palabra conjuncion">u</span>
+                        <span class="palabra conjuncion">pero</span>
+                        <span class="palabra conjuncion">aunque</span>
+                        <span class="palabra conjuncion">porque</span>
+                        <span class="palabra conjuncion">si</span>
+                        <span class="palabra conjuncion">ni</span>
+                        <span class="palabra conjuncion">que</span>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplos:</h3>
+                    <p style="font-size: 1.2em; line-height: 2;">
+                        1. Me gustan los perros <span class="palabra conjuncion">y</span> los gatos<br>
+                        2. ¿Quieres pizza <span class="palabra conjuncion">o</span> pasta?<br>
+                        3. Estudio <span class="palabra conjuncion">porque</span> quiero aprobar<br>
+                        4. Es pequeño <span class="palabra conjuncion">pero</span> fuerte<br>
+                        5. <span class="palabra conjuncion">Si</span> llueve, no salgo<br>
+                        6. Padre <span class="palabra conjuncion">e</span> hijo (se usa "e" antes de palabras que empiezan con "i")<br>
+                        7. No quiero helado <span class="palabra conjuncion">ni</span> chocolate<br>
+                        8. Iré al parque <span class="palabra conjuncion">aunque</span> esté cansado<br>
+                        9. Dime <span class="palabra conjuncion">que</span> vendrás mañana<br>
+                        10. Mujer <span class="palabra conjuncion">u</span> hombre (se usa "u" antes de palabras que empiezan con "o")
+                    </p>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>✏️ Encuentra la conjunción:</h3>
+                    <p style="font-size: 1.3em; margin: 15px 0;">"Quiero un helado pero no tengo dinero"</p>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">helado</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">pero</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">dinero</div>
+                    </div>
+                    <div class="feedback" id="feedback3"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+        
+        <!-- SECCIÓN 4: DETERMINANTES -->
+        <div id="determinantes" class="seccion">
+            <div class="concepto">
+                <h2>👉 Los Determinantes</h2>
+                
+                <div class="definicion">
+                    <strong>DETERMINANTE:</strong> Palabras que van DELANTE del nombre y nos dicen información sobre él
+                </div>
+                
+                <div class="truco">
+                    <strong>💡 TIPOS DE DETERMINANTES:</strong>
+                </div>
+                
+                <table class="tabla-palabras">
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Ejemplos</th>
+                            <th>Uso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Artículos</strong></td>
+                            <td>el, la, los, las, un, una, unos, unas</td>
+                            <td><span class="palabra determinante">El</span> perro</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Demostrativos</strong></td>
+                            <td>este, ese, aquel, esta, esos...</td>
+                            <td><span class="palabra determinante">Este</span> libro</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Posesivos</strong></td>
+                            <td>mi, tu, su, nuestro, vuestro...</td>
+                            <td><span class="palabra determinante">Mi</span> casa</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Numerales</strong></td>
+                            <td>uno, dos, tres, primero, segundo...</td>
+                            <td><span class="palabra determinante">Tres</span> gatos</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Indefinidos</strong></td>
+                            <td>algún, ningún, varios, muchos...</td>
+                            <td><span class="palabra determinante">Algunos</span> niños</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplos en oraciones:</h3>
+                    <p style="font-size: 1.2em; line-height: 2;">
+                        1. <span class="palabra determinante">La</span> niña juega<br>
+                        2. <span class="palabra determinante">Mi</span> hermano estudia<br>
+                        3. <span class="palabra determinante">Estos</span> zapatos son nuevos<br>
+                        4. <span class="palabra determinante">Cinco</span> manzanas rojas<br>
+                        5. <span class="palabra determinante">Muchos</span> estudiantes aprueban<br>
+                        6. <span class="palabra determinante">Un</span> gato negro<br>
+                        7. <span class="palabra determinante">Aquel</span> coche es rápido<br>
+                        8. <span class="palabra determinante">Nuestro</span> equipo ganó<br>
+                        9. <span class="palabra determinante">Algunos</span> niños corren<br>
+                        10. <span class="palabra determinante">El primer</span> día de clase
+                    </p>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>✏️ Encuentra el determinante:</h3>
+                    <p style="font-size: 1.3em; margin: 15px 0;">"Tu perro es muy bonito"</p>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">Tu</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">perro</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">bonito</div>
+                    </div>
+                    <div class="feedback" id="feedback4"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+        
+        <!-- SECCIÓN 5: PRONOMBRES -->
+        <div id="pronombres" class="seccion">
+            <div class="concepto">
+                <h2>💬 Los Pronombres</h2>
+                
+                <div class="definicion">
+                    <strong>PRONOMBRE:</strong> Palabras que SUSTITUYEN al nombre para no repetirlo
+                </div>
+                
+                <div class="truco">
+                    <strong>💡 PRONOMBRES PERSONALES:</strong><br>
+                    <div style="margin-top: 10px; font-size: 1.3em; line-height: 1.8;">
+                        <span class="palabra pronombre">yo</span>
+                        <span class="palabra pronombre">tú</span>
+                        <span class="palabra pronombre">él</span>
+                        <span class="palabra pronombre">ella</span>
+                        <span class="palabra pronombre">nosotros</span>
+                        <span class="palabra pronombre">vosotros</span>
+                        <span class="palabra pronombre">ellos</span>
+                        <span class="palabra pronombre">ellas</span>
+                        <span class="palabra pronombre">me</span>
+                        <span class="palabra pronombre">te</span>
+                        <span class="palabra pronombre">se</span>
+                        <span class="palabra pronombre">nos</span>
+                        <span class="palabra pronombre">os</span>
+                        <span class="palabra pronombre">lo</span>
+                        <span class="palabra pronombre">la</span>
+                        <span class="palabra pronombre">los</span>
+                        <span class="palabra pronombre">las</span>
+                        <span class="palabra pronombre">le</span>
+                        <span class="palabra pronombre">les</span>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplos:</h3>
+                    <p style="font-size: 1.2em; line-height: 2;">
+                        1. <span class="palabra pronombre">Yo</span> juego al fútbol<br>
+                        2. <span class="palabra pronombre">Ella</span> estudia mucho<br>
+                        3. <span class="palabra pronombre">Nosotros</span> vamos al cine<br>
+                        4. María tiene un libro. <span class="palabra pronombre">Lo</span> lee todos los días<br>
+                        5. Juan vio a Ana. <span class="palabra pronombre">La</span> saludó<br>
+                        6. <span class="palabra pronombre">Me</span> gusta el chocolate<br>
+                        7. <span class="palabra pronombre">Tú</span> eres mi amigo<br>
+                        8. <span class="palabra pronombre">Ellos</span> juegan en el parque<br>
+                        9. El profesor <span class="palabra pronombre">nos</span> explicó la lección<br>
+                        10. <span class="palabra pronombre">Te</span> llamaré más tarde
+                    </p>
+                </div>
+                
+                <div class="truco" style="margin-top: 20px;">
+                    <strong>🔄 Diferencia importante:</strong><br>
+                    <p style="margin-top: 10px; font-size: 1.1em;">
+                        <strong style="color: #6a1b9a;">MI</strong> (determinante) → <strong>MI</strong> perro es bonito<br>
+                        <strong style="color: #f57f17;">MÍ</strong> (pronombre) → El regalo es para <strong>MÍ</strong>
+                    </p>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>✏️ Encuentra el pronombre:</h3>
+                    <p style="font-size: 1.3em; margin: 15px 0;">"Ella juega en el parque"</p>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">Ella</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">juega</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">parque</div>
+                    </div>
+                    <div class="feedback" id="feedback5"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+        
+        <!-- SECCIÓN 6: PRÁCTICA -->
+        <div id="practica" class="seccion">
+            <div class="concepto">
+                <h2>✏️ ¡Practica Todo lo Aprendido!</h2>
+                
+                <div class="pregunta">
+                    <h3>Ejercicio 1: Identifica cada palabra</h3>
+                    <div class="oracion-practica">
+                        "Mi hermano come con sus amigos"
+                    </div>
+                    <p style="font-size: 1.1em; margin: 15px 0;">¿Qué es la palabra "Mi"?</p>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Pronombre</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">Determinante</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Preposición</div>
+                    </div>
+                    <div class="feedback" id="feedback-p1"></div>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>Ejercicio 2:</h3>
+                    <div class="oracion-practica">
+                        "Los niños juegan en el parque"
+                    </div>
+                    <p style="font-size: 1.1em; margin: 15px 0;">¿Cuál es el SUJETO?</p>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">Los niños</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">juegan en el parque</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">el parque</div>
+                    </div>
+                    <div class="feedback" id="feedback-p2"></div>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>Ejercicio 3:</h3>
+                    <div class="oracion-practica">
+                        "Quiero pizza o hamburguesa"
+                    </div>
+                    <p style="font-size: 1.1em; margin: 15px 0;">¿Qué es la palabra "o"?</p>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Preposición</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">Conjunción</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Determinante</div>
+                    </div>
+                    <div class="feedback" id="feedback-p3"></div>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>Ejercicio 4:</h3>
+                    <div class="oracion-practica">
+                        "Ella canta muy bien"
+                    </div>
+                    <p style="font-size: 1.1em; margin: 15px 0;">¿Qué es la palabra "Ella"?</p>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">Pronombre</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Determinante</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Conjunción</div>
+                    </div>
+                    <div class="feedback" id="feedback-p4"></div>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>Ejercicio 5:</h3>
+                    <div class="oracion-practica">
+                        "El gato duerme bajo la mesa"
+                    </div>
+                    <p style="font-size: 1.1em; margin: 15px 0;">¿Qué es la palabra "bajo"?</p>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">Preposición</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Conjunción</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Adjetivo</div>
+                    </div>
+                    <div class="feedback" id="feedback-p5"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+    </div>
+    
+    <script>
+        function mostrarSeccion(id) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.seccion').forEach(seccion => {
+                seccion.classList.remove('activa');
+            });
+            
+            // Ocultar menú
+            document.getElementById('menu').style.display = 'none';
+            
+            // Mostrar sección seleccionada
+            document.getElementById(id).classList.add('activa');
+            
+            // Scroll al inicio
+            window.scrollTo(0, 0);
+        }
+        
+        function volverMenu() {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.seccion').forEach(seccion => {
+                seccion.classList.remove('activa');
+            });
+            
+            // Mostrar menú
+            document.getElementById('menu').style.display = 'grid';
+            
+            // Resetear todas las respuestas
+            document.querySelectorAll('.opcion').forEach(opcion => {
+                opcion.classList.remove('correcta', 'incorrecta');
+                opcion.style.pointerEvents = 'auto';
+            });
+            
+            document.querySelectorAll('.feedback').forEach(feedback => {
+                feedback.style.display = 'none';
+                feedback.classList.remove('correcto', 'incorrecto');
+            });
+            
+            // Scroll al inicio
+            window.scrollTo(0, 0);
+        }
+        
+        function verificarRespuesta(elemento, esCorrecto) {
+            // Obtener el contenedor de opciones
+            const contenedor = elemento.parentElement;
+            const feedback = contenedor.nextElementSibling;
+            
+            // Deshabilitar todas las opciones
+            contenedor.querySelectorAll('.opcion').forEach(opcion => {
+                opcion.style.pointerEvents = 'none';
+            });
+            
+            // Marcar la respuesta
+            if (esCorrecto) {
+                elemento.classList.add('correcta');
+                feedback.textContent = '¡Muy bien! ✅ ¡Respuesta correcta!';
+                feedback.classList.add('correcto');
+                feedback.style.display = 'block';
+            } else {
+                elemento.classList.add('incorrecta');
+                feedback.textContent = '❌ Inténtalo de nuevo. Piensa un poco más...';
+                feedback.classList.add('incorrecto');
+                feedback.style.display = 'block';
+                
+                // Permitir reintentar después de 2 segundos
+                setTimeout(() => {
+                    elemento.classList.remove('incorrecta');
+                    contenedor.querySelectorAll('.opcion').forEach(opcion => {
+                        opcion.style.pointerEvents = 'auto';
+                    });
+                    feedback.style.display = 'none';
+                }, 2000);
+            }
+        }
+    </script>
+
+</body></html>

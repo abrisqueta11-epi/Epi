@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Palabras - Guía Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #e91e63;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+        
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .menu-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+        
+        .menu-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .seccion {
+            display: none;
+            animation: aparecer 0.5s;
+        }
+        
+        .seccion.activa {
+            display: block;
+        }
+        
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .concepto {
+            background: #fff3e0;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border-left: 6px solid #ff6f00;
+        }
+        
+        .concepto h2 {
+            color: #e91e63;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .definicion {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 3px solid #2196f3;
+            font-size: 1.2em;
+        }
+        
+        .ejemplo {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+        
+        .ejemplo h3 {
+            color: #ff6f00;
+            margin-bottom: 10px;
+        }
+        
+        .palabra-raiz {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            background: #ffeb3b;
+            border: 3px solid #f57f17;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.3em;
+            color: #f57f17;
+        }
+        
+        .palabra-derivada {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            background: #c8e6c9;
+            border: 3px solid #388e3c;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #1b5e20;
+        }
+        
+        .prefijo {
+            background: #ffcdd2;
+            border: 3px solid #d32f2f;
+            color: #b71c1c;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 3px;
+        }
+        
+        .sufijo {
+            background: #bbdefb;
+            border: 3px solid #1976d2;
+            color: #0d47a1;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 3px;
+        }
+        
+        .raiz {
+            background: #fff9c4;
+            border: 3px solid #f9a825;
+            color: #f57f17;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 3px;
+        }
+        
+        .familia {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 3px solid #9c27b0;
+        }
+        
+        .familia h4 {
+            color: #7b1fa2;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .significado {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 5px solid #4caf50;
+            font-size: 1.1em;
+        }
+        
+        .tabla-ejemplos {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .tabla-ejemplos th,
+        .tabla-ejemplos td {
+            padding: 15px;
+            text-align: left;
+            border: 2px solid #ddd;
+            font-size: 1.1em;
+        }
+        
+        .tabla-ejemplos th {
+            background: #e91e63;
+            color: white;
+        }
+        
+        .tabla-ejemplos tr:nth-child(even) {
+            background: #fce4ec;
+        }
+        
+        .truco {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #ffc107;
+        }
+        
+        .truco strong {
+            color: #e91e63;
+            font-size: 1.2em;
+        }
+        
+        .btn-volver {
+            background: #6c757d;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        
+        .btn-volver:hover {
+            background: #5a6268;
+            transform: scale(1.05);
+        }
+        
+        .pregunta {
+            background: #e1f5fe;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border: 3px solid #0288d1;
+        }
+        
+        .pregunta h3 {
+            color: #01579b;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .opciones {
+            display: grid;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .opcion {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+        }
+        
+        .opcion:hover {
+            background: #f0f0f0;
+            transform: scale(1.02);
+        }
+        
+        .opcion.correcta {
+            background: #4caf50;
+            color: white;
+            border-color: #2e7d32;
+        }
+        
+        .opcion.incorrecta {
+            background: #f44336;
+            color: white;
+            border-color: #c62828;
+        }
+        
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 1.2em;
+            text-align: center;
+            display: none;
+        }
+        
+        .feedback.correcto {
+            background: #4caf50;
+            color: white;
+            display: block;
+        }
+        
+        .feedback.incorrecto {
+            background: #f44336;
+            color: white;
+            display: block;
+        }
+        
+        .caja-palabra {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border: 3px dashed #e91e63;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        .esquema {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📖 El Mundo de las Palabras</h1>
+        <p class="subtitle">¡Aprende cómo se forman y qué significan las palabras!</p>
+        
+        <!-- Menú principal -->
+        <div id="menu" class="menu">
+            <button class="menu-btn" onclick="mostrarSeccion('familias')">
+                👨‍👩‍👧‍👦 Familias de Palabras
+            </button>
+            <button class="menu-btn" onclick="mostrarSeccion('derivadas')">
+                🌱 Palabras Derivadas
+            </button>
+            <button class="menu-btn" onclick="mostrarSeccion('prefijos')">
+                ⬅️ Prefijos
+            </button>
+            <button class="menu-btn" onclick="mostrarSeccion('sufijos')">
+                ➡️ Sufijos
+            </button>
+            <button class="menu-btn" onclick="mostrarSeccion('homofonas')">
+                🔊 Palabras Homófonas
+            </button>
+            <button class="menu-btn" onclick="mostrarSeccion('polisemicas')">
+                🎭 Palabras Polisémicas
+            </button>
+            <button class="menu-btn" onclick="mostrarSeccion('monosemicas')">
+                🎯 Palabras Monosémicas
+            </button>
+        </div>
+        
+        <!-- SECCIÓN 1: FAMILIAS DE PALABRAS -->
+        <div id="familias" class="seccion">
+            <div class="concepto">
+                <h2>👨‍👩‍👧‍👦 Familias de Palabras</h2>
+                
+                <div class="definicion">
+                    <strong>FAMILIA DE PALABRAS:</strong> Grupo de palabras que comparten la misma RAÍZ o parte común
+                </div>
+                
+                <div class="truco">
+                    <strong>💡 RECUERDA:</strong> Todas las palabras de una familia tienen algo en común, como los miembros de tu familia tienen el mismo apellido
+                </div>
+                
+                <div class="familia">
+                    <h4>Ejemplo 1: Familia de "MAR"</h4>
+                    <div class="caja-palabra">
+                        <span class="palabra-raiz">MAR</span>
+                    </div>
+                    <p style="font-size: 1.2em; line-height: 2; margin-top: 15px;">
+                        <span class="palabra-derivada">marinero</span>
+                        <span class="palabra-derivada">marino</span>
+                        <span class="palabra-derivada">marítimo</span>
+                        <span class="palabra-derivada">marea</span>
+                        <span class="palabra-derivada">maremoto</span>
+                        <span class="palabra-derivada">submarino</span>
+                        <span class="palabra-derivada">ultramar</span>
+                        <span class="palabra-derivada">marina</span>
+                        <span class="palabra-derivada">marisco</span>
+                        <span class="palabra-derivada">amarizar</span>
+                    </p>
+                </div>
+                
+                <div class="familia">
+                    <h4>Ejemplo 2: Familia de "PAN"</h4>
+                    <div class="caja-palabra">
+                        <span class="palabra-raiz">PAN</span>
+                    </div>
+                    <p style="font-size: 1.2em; line-height: 2; margin-top: 15px;">
+                        <span class="palabra-derivada">panadero</span>
+                        <span class="palabra-derivada">panadería</span>
+                        <span class="palabra-derivada">panecillo</span>
+                        <span class="palabra-derivada">empanada</span>
+                        <span class="palabra-derivada">empanar</span>
+                        <span class="palabra-derivada">panificadora</span>
+                        <span class="palabra-derivada">panera</span>
+                        <span class="palabra-derivada">pancillo</span>
+                        <span class="palabra-derivada">panificar</span>
+                        <span class="palabra-derivada">panadear</span>
+                    </p>
+                </div>
+                
+                <div class="familia">
+                    <h4>Ejemplo 3: Familia de "LIBRO"</h4>
+                    <div class="caja-palabra">
+                        <span class="palabra-raiz">LIBR</span>
+                    </div>
+                    <p style="font-size: 1.2em; line-height: 2; margin-top: 15px;">
+                        <span class="palabra-derivada">librería</span>
+                        <span class="palabra-derivada">librero</span>
+                        <span class="palabra-derivada">libreta</span>
+                        <span class="palabra-derivada">librillo</span>
+                        <span class="palabra-derivada">libresco</span>
+                        <span class="palabra-derivada">librito</span>
+                        <span class="palabra-derivada">librar</span>
+                        <span class="palabra-derivada">libramiento</span>
+                        <span class="palabra-derivada">libraco</span>
+                        <span class="palabra-derivada">librote</span>
+                    </p>
+                </div>
+                
+                <div class="familia">
+                    <h4>Ejemplo 4: Familia de "FLOR"</h4>
+                    <div class="caja-palabra">
+                        <span class="palabra-raiz">FLOR</span>
+                    </div>
+                    <p style="font-size: 1.2em; line-height: 2; margin-top: 15px;">
+                        <span class="palabra-derivada">florero</span>
+                        <span class="palabra-derivada">florista</span>
+                        <span class="palabra-derivada">floristería</span>
+                        <span class="palabra-derivada">florecer</span>
+                        <span class="palabra-derivada">florido</span>
+                        <span class="palabra-derivada">floreciente</span>
+                        <span class="palabra-derivada">floral</span>
+                        <span class="palabra-derivada">desflorar</span>
+                        <span class="palabra-derivada">florecilla</span>
+                        <span class="palabra-derivada">floricultura</span>
+                    </p>
+                </div>
+                
+                <div class="familia">
+                    <h4>Ejemplo 5: Familia de "TIERRA"</h4>
+                    <div class="caja-palabra">
+                        <span class="palabra-raiz">TIERR</span>
+                    </div>
+                    <p style="font-size: 1.2em; line-height: 2; margin-top: 15px;">
+                        <span class="palabra-derivada">terreno</span>
+                        <span class="palabra-derivada">terrestre</span>
+                        <span class="palabra-derivada">terremoto</span>
+                        <span class="palabra-derivada">aterrizar</span>
+                        <span class="palabra-derivada">subterráneo</span>
+                        <span class="palabra-derivada">terrícola</span>
+                        <span class="palabra-derivada">entierro</span>
+                        <span class="palabra-derivada">enterrar</span>
+                        <span class="palabra-derivada">desenterrar</span>
+                        <span class="palabra-derivada">territorial</span>
+                    </p>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>✏️ Práctica: ¿Cuál pertenece a la familia de "ZAPATO"?</h3>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">sombrero</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">zapatería</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">calcetín</div>
+                    </div>
+                    <div class="feedback" id="feedback1"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+        
+        <!-- SECCIÓN 2: PALABRAS DERIVADAS -->
+        <div id="derivadas" class="seccion">
+            <div class="concepto">
+                <h2>🌱 Palabras Derivadas</h2>
+                
+                <div class="definicion">
+                    <strong>PALABRA DERIVADA:</strong> Palabra que se forma añadiendo PREFIJOS o SUFIJOS a una palabra primitiva
+                </div>
+                
+                <div class="esquema">
+                    <p style="font-size: 1.3em; margin: 10px 0;">
+                        <span class="prefijo">PREFIJO</span> + 
+                        <span class="raiz">RAÍZ</span> + 
+                        <span class="sufijo">SUFIJO</span> = 
+                        <span class="palabra-derivada">PALABRA DERIVADA</span>
+                    </p>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 1:</h3>
+                    <p style="font-size: 1.3em; margin: 15px 0;">
+                        Palabra primitiva: <span class="palabra-raiz">FELIZ</span><br><br>
+                        Palabras derivadas:<br>
+                        <span class="palabra-derivada">in-feliz</span> (con prefijo)<br>
+                        <span class="palabra-derivada">feliz-mente</span> (con sufijo)<br>
+                        <span class="palabra-derivada">in-feliz-mente</span> (con prefijo y sufijo)<br>
+                        <span class="palabra-derivada">feliz-idad</span> (con sufijo)<br>
+                        <span class="palabra-derivada">a-feliz-ado</span> (con prefijo y sufijo)
+                    </p>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 2:</h3>
+                    <p style="font-size: 1.3em; margin: 15px 0;">
+                        Palabra primitiva: <span class="palabra-raiz">HACER</span><br><br>
+                        Palabras derivadas:<br>
+                        <span class="palabra-derivada">des-hacer</span><br>
+                        <span class="palabra-derivada">re-hacer</span><br>
+                        <span class="palabra-derivada">hacedor</span><br>
+                        <span class="palabra-derivada">hechura</span><br>
+                        <span class="palabra-derivada">hecho</span>
+                    </p>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 3:</h3>
+                    <p style="font-size: 1.3em; margin: 15px 0;">
+                        Palabra primitiva: <span class="palabra-raiz">AMIGO</span><br><br>
+                        Palabras derivadas:<br>
+                        <span class="palabra-derivada">amistoso</span><br>
+                        <span class="palabra-derivada">amistad</span><br>
+                        <span class="palabra-derivada">amiguito</span><br>
+                        <span class="palabra-derivada">enemigo</span> (con prefijo en-)<br>
+                        <span class="palabra-derivada">desamistad</span>
+                    </p>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 4:</h3>
+                    <p style="font-size: 1.3em; margin: 15px 0;">
+                        Palabra primitiva: <span class="palabra-raiz">AMOR</span><br><br>
+                        Palabras derivadas:<br>
+                        <span class="palabra-derivada">amoroso</span><br>
+                        <span class="palabra-derivada">enamorado</span><br>
+                        <span class="palabra-derivada">desamor</span><br>
+                        <span class="palabra-derivada">enamorar</span><br>
+                        <span class="palabra-derivada">amorosamente</span>
+                    </p>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 5:</h3>
+                    <p style="font-size: 1.3em; margin: 15px 0;">
+                        Palabra primitiva: <span class="palabra-raiz">PUERTA</span><br><br>
+                        Palabras derivadas:<br>
+                        <span class="palabra-derivada">portero</span><br>
+                        <span class="palabra-derivada">portería</span><br>
+                        <span class="palabra-derivada">portón</span><br>
+                        <span class="palabra-derivada">portezuela</span><br>
+                        <span class="palabra-derivada">portazo</span>
+                    </p>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>✏️ ¿Cuál es una palabra derivada de "LECHE"?</h3>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">lechería</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">agua</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">pan</div>
+                    </div>
+                    <div class="feedback" id="feedback2"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+        
+        <!-- SECCIÓN 3: PREFIJOS -->
+        <div id="prefijos" class="seccion">
+            <div class="concepto">
+                <h2>⬅️ Los Prefijos</h2>
+                
+                <div class="definicion">
+                    <strong>PREFIJO:</strong> Parte que se añade DELANTE de una palabra para crear una nueva palabra
+                </div>
+                
+                <table class="tabla-ejemplos">
+                    <thead>
+                        <tr>
+                            <th>Prefijo</th>
+                            <th>Significado</th>
+                            <th>Ejemplos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>des-</strong></td>
+                            <td>Negación, contrario</td>
+                            <td><span class="prefijo">des</span>hacer, <span class="prefijo">des</span>ordenar, <span class="prefijo">des</span>tapar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>in- / im-</strong></td>
+                            <td>Negación</td>
+                            <td><span class="prefijo">in</span>feliz, <span class="prefijo">im</span>posible, <span class="prefijo">in</span>justo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>re-</strong></td>
+                            <td>Repetición</td>
+                            <td><span class="prefijo">re</span>hacer, <span class="prefijo">re</span>leer, <span class="prefijo">re</span>escribir</td>
+                        </tr>
+                        <tr>
+                            <td><strong>pre-</strong></td>
+                            <td>Antes</td>
+                            <td><span class="prefijo">pre</span>historia, <span class="prefijo">pre</span>calentar, <span class="prefijo">pre</span>ver</td>
+                        </tr>
+                        <tr>
+                            <td><strong>sub-</strong></td>
+                            <td>Debajo</td>
+                            <td><span class="prefijo">sub</span>marino, <span class="prefijo">sub</span>terráneo, <span class="prefijo">sub</span>urbano</td>
+                        </tr>
+                        <tr>
+                            <td><strong>super-</strong></td>
+                            <td>Encima, superior</td>
+                            <td><span class="prefijo">super</span>mercado, <span class="prefijo">super</span>héroe, <span class="prefijo">super</span>visar</td>
+                        </tr>
+                        <tr>
+                            <td><strong>anti-</strong></td>
+                            <td>Contra</td>
+                            <td><span class="prefijo">anti</span>virus, <span class="prefijo">anti</span>body, <span class="prefijo">anti</span>héroe</td>
+                        </tr>
+                        <tr>
+                            <td><strong>multi-</strong></td>
+                            <td>Muchos</td>
+                            <td><span class="prefijo">multi</span>color, <span class="prefijo">multi</span>nacional, <span class="prefijo">multi</span>uso</td>
+                        </tr>
+                        <tr>
+                            <td><strong>mono-</strong></td>
+                            <td>Uno solo</td>
+                            <td><span class="prefijo">mono</span>patín, <span class="prefijo">mono</span>color, <span class="prefijo">mono</span>sílabo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>bi-</strong></td>
+                            <td>Dos</td>
+                            <td><span class="prefijo">bi</span>cicle, <span class="prefijo">bi</span>lingüe, <span class="prefijo">bi</span>motor</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="pregunta">
+                    <h3>✏️ ¿Qué significa "INfeliz"?</h3>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Muy feliz</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">No feliz, triste</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Algo feliz</div>
+                    </div>
+                    <div class="feedback" id="feedback3"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+        
+        <!-- SECCIÓN 4: SUFIJOS -->
+        <div id="sufijos" class="seccion">
+            <div class="concepto">
+                <h2>➡️ Los Sufijos</h2>
+                
+                <div class="definicion">
+                    <strong>SUFIJO:</strong> Parte que se añade AL FINAL de una palabra para crear una nueva palabra
+                </div>
+                
+                <table class="tabla-ejemplos">
+                    <thead>
+                        <tr>
+                            <th>Sufijo</th>
+                            <th>Significado</th>
+                            <th>Ejemplos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>-ero/-era</strong></td>
+                            <td>Profesión, oficio</td>
+                            <td>pan<span class="sufijo">ero</span>, jardin<span class="sufijo">ero</span>, cocin<span class="sufijo">era</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>-ería</strong></td>
+                            <td>Tienda, lugar</td>
+                            <td>pan<span class="sufijo">ería</span>, libr<span class="sufijo">ería</span>, zapater<span class="sufijo">ía</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>-ito/-ita</strong></td>
+                            <td>Diminutivo (pequeño)</td>
+                            <td>perr<span class="sufijo">ito</span>, cas<span class="sufijo">ita</span>, gat<span class="sufijo">ito</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>-ón/-ona</strong></td>
+                            <td>Aumentativo (grande)</td>
+                            <td>cas<span class="sufijo">ona</span>, sill<span class="sufijo">ón</span>, cabez<span class="sufijo">ón</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>-mente</strong></td>
+                            <td>Modo (cómo se hace)</td>
+                            <td>rápida<span class="sufijo">mente</span>, feliz<span class="sufijo">mente</span>, lenta<span class="sufijo">mente</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>-dad/-idad</strong></td>
+                            <td>Cualidad</td>
+                            <td>felici<span class="sufijo">dad</span>, liber<span class="sufijo">tad</span>, veloci<span class="sufijo">dad</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>-oso/-osa</strong></td>
+                            <td>Que tiene algo</td>
+                            <td>cari<span class="sufijo">ñoso</span>, dolor<span class="sufijo">oso</span>, herm<span class="sufijo">osa</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>-ble</strong></td>
+                            <td>Que se puede</td>
+                            <td>ama<span class="sufijo">ble</span>, pota<span class="sufijo">ble</span>, visi<span class="sufijo">ble</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>-dor/-dora</strong></td>
+                            <td>Que hace algo</td>
+                            <td>habla<span class="sufijo">dor</span>, corre<span class="sufijo">dor</span>, vende<span class="sufijo">dor</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>-ción</strong></td>
+                            <td>Acción y efecto</td>
+                            <td>educa<span class="sufijo">ción</span>, crea<span class="sufijo">ción</span>, aten<span class="sufijo">ción</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="pregunta">
+                    <h3>✏️ ¿Qué es un "gatito"?</h3>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Un gato muy grande</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">Un gato pequeño</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Un gato rápido</div>
+                    </div>
+                    <div class="feedback" id="feedback4"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+        
+        <!-- SECCIÓN 5: PALABRAS HOMÓFONAS -->
+        <div id="homofonas" class="seccion">
+            <div class="concepto">
+                <h2>🔊 Palabras Homófonas</h2>
+                
+                <div class="definicion">
+                    <strong>PALABRAS HOMÓFONAS:</strong> Palabras que SUENAN IGUAL pero se ESCRIBEN DIFERENTE y tienen SIGNIFICADO DIFERENTE
+                </div>
+                
+                <div class="truco">
+                    <strong>💡 RECUERDA:</strong> HOMO = igual, FONO = sonido → ¡Suenan igual pero son diferentes!
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 1:</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 15px 0;">
+                        <div class="significado">
+                            <strong style="font-size: 1.3em; color: #d32f2f;">HOLA</strong><br>
+                            Saludo<br>
+                            "¡Hola! ¿Cómo estás?"
+                        </div>
+                        <div class="significado">
+                            <strong style="font-size: 1.3em; color: #1976d2;">OLA</strong><br>
+                            Del mar<br>
+                            "Las olas del mar son grandes"
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 2:</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 15px 0;">
+                        <div class="significado">
+                            <strong style="font-size: 1.3em; color: #d32f2f;">VACA</strong><br>
+                            Animal<br>
+                            "La vaca da leche"
+                        </div>
+                        <div class="significado">
+                            <strong style="font-size: 1.3em; color: #1976d2;">BACA</strong><br>
+                            Del coche<br>
+                            "Puse la maleta en la baca del coche"
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 3:</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 15px 0;">
+                        <div class="significado">
+                            <strong style="font-size: 1.3em; color: #d32f2f;">TUBO</strong><br>
+                            Cilindro, caño<br>
+                            "El tubo de agua está roto"
+                        </div>
+                        <div class="significado">
+                            <strong style="font-size: 1.3em; color: #1976d2;">TUVO</strong><br>
+                            Del verbo tener<br>
+                            "Él tuvo un perro"
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 4:</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 15px 0;">
+                        <div class="significado">
+                            <strong style="font-size: 1.3em; color: #d32f2f;">HABER</strong><br>
+                            Verbo<br>
+                            "Tiene que haber comida"
+                        </div>
+                        <div class="significado">
+                            <strong style="font-size: 1.3em; color: #1976d2;">A VER</strong><br>
+                            Expresión (mirar)<br>
+                            "Voy a ver la película"
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 5:</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 15px 0;">
+                        <div class="significado">
+                            <strong style="font-size: 1.3em; color: #d32f2f;">HECHO</strong><br>
+                            Hecho, realizado<br>
+                            "Ya he hecho la tarea"
+                        </div>
+                        <div class="significado">
+                            <strong style="font-size: 1.3em; color: #1976d2;">ECHO</strong><br>
+                            Del verbo echar (tirar)<br>
+                            "Yo echo la basura"
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Más ejemplos de palabras homófonas:</h3>
+                    <p style="font-size: 1.1em; line-height: 2;">
+                        6. <strong>AY</strong> (exclamación de dolor) / <strong>HAY</strong> (del verbo haber) / <strong>AHÍ</strong> (lugar)<br>
+                        7. <strong>CASA</strong> (vivienda) / <strong>CAZA</strong> (cacería)<br>
+                        8. <strong>VAYA</strong> (del verbo ir) / <strong>VALLA</strong> (cerca)<br>
+                        9. <strong>VEZ</strong> (ocasión) / <strong>VES</strong> (del verbo ver)<br>
+                        10. <strong>BARÓN</strong> (título nobiliario) / <strong>VARÓN</strong> (hombre)
+                    </p>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>✏️ ¿Cuál usarías? "Las ___ del mar"</h3>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">holas</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">olas</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">oles</div>
+                    </div>
+                    <div class="feedback" id="feedback5"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+        
+        <!-- SECCIÓN 6: PALABRAS POLISÉMICAS -->
+        <div id="polisemicas" class="seccion">
+            <div class="concepto">
+                <h2>🎭 Palabras Polisémicas</h2>
+                
+                <div class="definicion">
+                    <strong>PALABRAS POLISÉMICAS:</strong> UNA palabra que tiene VARIOS significados diferentes
+                </div>
+                
+                <div class="truco">
+                    <strong>💡 RECUERDA:</strong> POLI = varios, SEMI = significado → ¡Una palabra, muchos significados!
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 1: BANCO</h3>
+                    <div class="caja-palabra">BANCO</div>
+                    <div class="significado">
+                        <strong>Significado 1:</strong> Asiento para sentarse<br>
+                        "Me senté en el banco del parque"
+                    </div>
+                    <div class="significado">
+                        <strong>Significado 2:</strong> Lugar donde guardan dinero<br>
+                        "Fui al banco a sacar dinero"
+                    </div>
+                    <div class="significado">
+                        <strong>Significado 3:</strong> Banco de peces (grupo)<br>
+                        "Un banco de peces nadaba en el mar"
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 2: PICO</h3>
+                    <div class="caja-palabra">PICO</div>
+                    <div class="significado">
+                        <strong>Significado 1:</strong> Boca del pájaro<br>
+                        "El pájaro tiene el pico amarillo"
+                    </div>
+                    <div class="significado">
+                        <strong>Significado 2:</strong> Herramienta para cavar<br>
+                        "Usó el pico para romper la roca"
+                    </div>
+                    <div class="significado">
+                        <strong>Significado 3:</strong> Punta de la montaña<br>
+                        "Subimos al pico de la montaña"
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 3: VELA</h3>
+                    <div class="caja-palabra">VELA</div>
+                    <div class="significado">
+                        <strong>Significado 1:</strong> Para dar luz<br>
+                        "Encendí una vela en la oscuridad"
+                    </div>
+                    <div class="significado">
+                        <strong>Significado 2:</strong> Del barco<br>
+                        "El barco tiene velas blancas"
+                    </div>
+                    <div class="significado">
+                        <strong>Significado 3:</strong> Del verbo velar (cuidar)<br>
+                        "Mi madre vela por mí"
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 4: GATO</h3>
+                    <div class="caja-palabra">GATO</div>
+                    <div class="significado">
+                        <strong>Significado 1:</strong> Animal doméstico<br>
+                        "Mi gato es muy cariñoso"
+                    </div>
+                    <div class="significado">
+                        <strong>Significado 2:</strong> Herramienta para levantar coches<br>
+                        "Usé el gato para cambiar la rueda"
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 5: HOJA</h3>
+                    <div class="caja-palabra">HOJA</div>
+                    <div class="significado">
+                        <strong>Significado 1:</strong> De un árbol<br>
+                        "Las hojas caen en otoño"
+                    </div>
+                    <div class="significado">
+                        <strong>Significado 2:</strong> De papel<br>
+                        "Escribe en una hoja"
+                    </div>
+                    <div class="significado">
+                        <strong>Significado 3:</strong> De un cuchillo<br>
+                        "La hoja del cuchillo está afilada"
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Más ejemplos de palabras polisémicas:</h3>
+                    <p style="font-size: 1.1em; line-height: 2;">
+                        6. <strong>COPA:</strong> recipiente para beber / parte alta del árbol / trofeo<br>
+                        7. <strong>MANO:</strong> parte del cuerpo / capa de pintura / ayuda<br>
+                        8. <strong>PLANTA:</strong> vegetal / parte del pie / piso de un edificio<br>
+                        9. <strong>OPERACIÓN:</strong> de matemáticas / médica / militar<br>
+                        10. <strong>ESTRELLA:</strong> del cielo / artista famoso / forma geométrica
+                    </p>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>✏️ ¿Cuántos significados tiene "BANCO"?</h3>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Uno</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">Varios (asiento, lugar del dinero...)</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">Ninguno</div>
+                    </div>
+                    <div class="feedback" id="feedback6"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+        
+        <!-- SECCIÓN 7: PALABRAS MONOSÉMICAS -->
+        <div id="monosemicas" class="seccion">
+            <div class="concepto">
+                <h2>🎯 Palabras Monosémicas</h2>
+                
+                <div class="definicion">
+                    <strong>PALABRAS MONOSÉMICAS:</strong> Palabras que tienen UN SOLO significado
+                </div>
+                
+                <div class="truco">
+                    <strong>💡 RECUERDA:</strong> MONO = uno, SEMI = significado → ¡Una palabra, un solo significado!
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 1:</h3>
+                    <div class="caja-palabra">LÁPIZ</div>
+                    <div class="significado">
+                        <strong>Significado:</strong> Instrumento para escribir o dibujar<br>
+                        "Escribe con el lápiz"
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 2:</h3>
+                    <div class="caja-palabra">SILLA</div>
+                    <div class="significado">
+                        <strong>Significado:</strong> Mueble para sentarse<br>
+                        "Siéntate en la silla"
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 3:</h3>
+                    <div class="caja-palabra">TENEDOR</div>
+                    <div class="significado">
+                        <strong>Significado:</strong> Cubierto con puntas para comer<br>
+                        "Como con el tenedor"
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 4:</h3>
+                    <div class="caja-palabra">CUCHARA</div>
+                    <div class="significado">
+                        <strong>Significado:</strong> Cubierto cóncavo para comer líquidos<br>
+                        "Tomo la sopa con la cuchara"
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Ejemplo 5:</h3>
+                    <div class="caja-palabra">TAZA</div>
+                    <div class="significado">
+                        <strong>Significado:</strong> Recipiente con asa para beber<br>
+                        "Bebo café en una taza"
+                    </div>
+                </div>
+                
+                <div class="ejemplo">
+                    <h3>📝 Más ejemplos de palabras monosémicas:</h3>
+                    <p style="font-size: 1.1em; line-height: 2;">
+                        6. <strong>BORRADOR:</strong> objeto para borrar<br>
+                        7. <strong>REGLA:</strong> instrumento para medir y trazar líneas rectas<br>
+                        8. <strong>TIJERAS:</strong> instrumento para cortar<br>
+                        9. <strong>VENTILADOR:</strong> aparato que da aire<br>
+                        10. <strong>CALENDARIO:</strong> objeto que muestra días, meses y años
+                    </p>
+                </div>
+                
+                <div class="truco">
+                    <strong>🔄 Diferencia importante:</strong><br>
+                    <p style="margin-top: 10px; font-size: 1.1em;">
+                        <strong style="color: #e91e63;">MONOSÉMICA (1 significado):</strong> LÁPIZ = solo sirve para escribir<br>
+                        <strong style="color: #9c27b0;">POLISÉMICA (varios significados):</strong> BANCO = asiento, lugar del dinero, grupo de peces
+                    </p>
+                </div>
+                
+                <div class="pregunta">
+                    <h3>✏️ ¿"LÁPIZ" es una palabra monosémica?</h3>
+                    <div class="opciones">
+                        <div class="opcion" onclick="verificarRespuesta(this, true)">Sí, tiene un solo significado</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">No, tiene varios significados</div>
+                        <div class="opcion" onclick="verificarRespuesta(this, false)">No sé</div>
+                    </div>
+                    <div class="feedback" id="feedback7"></div>
+                </div>
+            </div>
+            
+            <button class="btn-volver" onclick="volverMenu()">⬅️ Volver al Menú</button>
+        </div>
+    </div>
+    
+    <script>
+        function mostrarSeccion(id) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.seccion').forEach(seccion => {
+                seccion.classList.remove('activa');
+            });
+            
+            // Ocultar menú
+            document.getElementById('menu').style.display = 'none';
+            
+            // Mostrar sección seleccionada
+            document.getElementById(id).classList.add('activa');
+            
+            // Scroll al inicio
+            window.scrollTo(0, 0);
+        }
+        
+        function volverMenu() {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.seccion').forEach(seccion => {
+                seccion.classList.remove('activa');
+            });
+            
+            // Mostrar menú
+            document.getElementById('menu').style.display = 'grid';
+            
+            // Resetear todas las respuestas
+            document.querySelectorAll('.opcion').forEach(opcion => {
+                opcion.classList.remove('correcta', 'incorrecta');
+                opcion.style.pointerEvents = 'auto';
+            });
+            
+            document.querySelectorAll('.feedback').forEach(feedback => {
+                feedback.style.display = 'none';
+                feedback.classList.remove('correcto', 'incorrecto');
+            });
+            
+            // Scroll al inicio
+            window.scrollTo(0, 0);
+        }
+        
+        function verificarRespuesta(elemento, esCorrecto) {
+            // Obtener el contenedor de opciones
+            const contenedor = elemento.parentElement;
+            const feedback = contenedor.nextElementSibling;
+            
+            // Deshabilitar todas las opciones
+            contenedor.querySelectorAll('.opcion').forEach(opcion => {
+                opcion.style.pointerEvents = 'none';
+            });
+            
+            // Marcar la respuesta
+            if (esCorrecto) {
+                elemento.classList.add('correcta');
+                feedback.textContent = '¡Muy bien! ✅ ¡Respuesta correcta!';
+                feedback.classList.add('correcto');
+                feedback.style.display = 'block';
+            } else {
+                elemento.classList.add('incorrecta');
+                feedback.textContent = '❌ Inténtalo de nuevo. Piensa un poco más...';
+                feedback.classList.add('incorrecto');
+                feedback.style.display = 'block';
+                
+                // Permitir reintentar después de 2 segundos
+                setTimeout(() => {
+                    elemento.classList.remove('incorrecta');
+                    contenedor.querySelectorAll('.opcion').forEach(opcion => {
+                        opcion.style.pointerEvents = 'auto';
+                    });
+                    feedback.style.display = 'none';
+                }, 2000);
+            }
+        }
+    </script>
+
+</body></html>
